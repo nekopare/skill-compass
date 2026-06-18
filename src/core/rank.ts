@@ -21,6 +21,8 @@ export function rankSkills(options: RankOptions): RankResult {
     writeIndex(index, homeDir);
     notices.push("No index found or refresh requested. Scanned skill roots and created index.");
     notices.push(...scan.notices);
+  } else if (index.skills.length === 0) {
+    notices.push("Index contains no skills. Run skill-compass scan or check skill roots.");
   }
 
   const project = detectProject(projectDir, loadedConfig.config.tags);

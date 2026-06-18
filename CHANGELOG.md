@@ -4,6 +4,18 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning where practical.
 
+## [0.2.1] - 2026-06-19
+
+### Changed
+
+- Updated README install guidance and badges for the published npm package.
+- Included `docs/` in the npm package because README links to release documentation.
+- Reduced normal `config doctor` states, such as optional project config absence and plugin cache opt-out, from warnings to OK.
+
+### Fixed
+
+- Added a rank notice when an existing index contains no skills.
+
 ## [0.2.0] - 2026-06-18
 
 ### Added

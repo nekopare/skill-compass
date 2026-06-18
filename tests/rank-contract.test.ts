@@ -104,6 +104,16 @@ describe("rank contract", () => {
     );
   });
 
+  it("notices when an existing index has no skills", () => {
+    const { home, project } = makeWorkspace();
+    writeIndex(makeIndex([]), home);
+
+    const result = rankSkills({ task: "fix build error", projectDir: project, homeDir: home, top: 3 });
+
+    expect(result.recommended).toEqual([]);
+    expect(result.notices).toContain("Index contains no skills. Run skill-compass scan or check skill roots.");
+  });
+
   it("keeps rank JSON structure stable for scripts and agents", () => {
     const { home, project } = makeWorkspace();
     writeIndex(makeIndex([skill("debugging-and-error-recovery", "Debug build errors")]), home);

@@ -1,5 +1,9 @@
 # Skill Compass
 
+[![npm version](https://img.shields.io/npm/v/skill-compass.svg)](https://www.npmjs.com/package/skill-compass)
+[![CI](https://github.com/QAQMOON/skill-compass/actions/workflows/ci.yml/badge.svg)](https://github.com/QAQMOON/skill-compass/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Local, explainable skill routing for Codex and other agent workflows.
 
 Skill Compass scans local `SKILL.md` files, builds a local index, and recommends 1-3 relevant skills for a task. It is designed for users who have many Codex/agent skills installed and want routing that is stable, transparent, configurable, and script-friendly.
@@ -31,7 +35,7 @@ Skill Compass provides a local routing layer:
 
 ## Install
 
-From npm, after the package is published:
+Install from npm:
 
 ```bash
 npm install -g skill-compass
@@ -55,7 +59,7 @@ npm run verify
 
 ## Shortest Path
 
-After the package is published, the shortest flow is:
+The shortest flow is:
 
 ```bash
 npx skill-compass init

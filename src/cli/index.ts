@@ -15,7 +15,7 @@ const program = new Command();
 program
   .name("skill-compass")
   .description("Local, explainable skill router for Codex and agent skills.")
-  .version("0.2.0");
+  .version("0.2.1");
 
 program
   .command("scan")

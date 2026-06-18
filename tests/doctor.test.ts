@@ -26,10 +26,12 @@ describe("config doctor", () => {
 
     expect(result.status).toBe("warning");
     expect(result.configChecks[0]).toMatchObject({ status: "ok", message: "parseable" });
+    expect(result.configChecks[1]).toMatchObject({ status: "ok", message: "not found (optional)" });
     expect(result.rootChecks).toEqual(
       expect.arrayContaining([expect.objectContaining({ status: "ok", exists: true, path: root })]),
     );
     expect(result.index).toMatchObject({ exists: true, status: "ok", skillCount: 1, rootCount: 1 });
+    expect(result.pluginCache).toMatchObject({ status: "ok" });
     expect(result.pluginCache.message).toContain("not enabled");
   });
 

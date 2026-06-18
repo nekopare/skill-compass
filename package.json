@@ -1,6 +1,6 @@
 {
   "name": "skill-compass",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Local, explainable skill router for Codex and agent skills.",
   "type": "module",
   "homepage": "https://github.com/QAQMOON/skill-compass#readme",
@@ -20,7 +20,8 @@
     "CHANGELOG.md",
     "LICENSE",
     "SECURITY.md",
-    "examples"
+    "examples",
+    "docs"
   ],
   "engines": {
     "node": ">=20"

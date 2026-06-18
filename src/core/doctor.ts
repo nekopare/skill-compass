@@ -27,7 +27,7 @@ export function doctorConfig(options: DoctorOptions = {}): DoctorResult {
   const maxIndexAgeDays = options.maxIndexAgeDays ?? DEFAULT_MAX_INDEX_AGE_DAYS;
   const configChecks = [
     checkConfigFile("global config", globalConfigPath(home)),
-    checkConfigFile("project config", projectConfigPath(project)),
+    checkConfigFile("project config", projectConfigPath(project), { optional: true }),
   ];
   const hasConfigError = configChecks.some((check) => check.status === "error");
   const notices: string[] = [];
@@ -72,12 +72,12 @@ export function doctorConfig(options: DoctorOptions = {}): DoctorResult {
   };
 }
 
-function checkConfigFile(name: string, filePath: string): DoctorCheck {
+function checkConfigFile(name: string, filePath: string, options: { optional?: boolean } = {}): DoctorCheck {
   if (!existsSync(filePath)) {
     return {
       name,
-      status: "warning",
-      message: "not found",
+      status: options.optional ? "ok" : "warning",
+      message: options.optional ? "not found (optional)" : "not found",
       path: filePath,
     };
   }
@@ -167,7 +167,7 @@ function checkPluginCache(skillRoots: string[], optionalSkillRoots: string[]): D
 
   return {
     name: "plugin cache",
-    status: "warning",
+    status: "ok",
     message: existingKnownRoots.length
       ? "not enabled; use scan --include-cache or add an explicit cache root if you want plugin skills"
       : "not enabled; no known plugin cache root found",
