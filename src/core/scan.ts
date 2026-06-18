@@ -62,6 +62,8 @@ export function readSkillFile(filePath: string, root: string, source: SkillSourc
   return {
     name,
     description,
+    tags: frontmatter.tags ?? [],
+    keywords: frontmatter.keywords ?? [],
     path: path.resolve(filePath),
     root: path.resolve(root),
     source,
@@ -83,10 +85,48 @@ export function parseFrontmatter(content: string): SkillFrontmatter {
     const match = /^([A-Za-z0-9_-]+):\s*(.*)$/.exec(line);
     if (!match) continue;
     const [, key, rawValue] = match;
+    if (key === "tags" || key === "keywords") {
+      if (rawValue.trim()) {
+        frontmatter[key] = parseInlineStringArray(rawValue);
+        continue;
+      }
+      const parsed = parseBlockStringArray(lines, index + 1);
+      frontmatter[key] = parsed.values;
+      index = parsed.nextIndex - 1;
+      continue;
+    }
     frontmatter[key] = rawValue.replace(/^['"]|['"]$/g, "").trim();
   }
 
   return frontmatter;
+}
+
+function parseInlineStringArray(rawValue: string): string[] {
+  const trimmed = rawValue.trim();
+  if (!trimmed.startsWith("[") || !trimmed.endsWith("]")) return [];
+  const inner = trimmed.slice(1, -1).trim();
+  if (!inner) return [];
+  return inner
+    .split(",")
+    .map((item) => normalizeYamlString(item))
+    .filter(Boolean);
+}
+
+function parseBlockStringArray(lines: string[], startIndex: number): { values: string[]; nextIndex: number } {
+  const values: string[] = [];
+  let index = startIndex;
+  for (; index < lines.length; index += 1) {
+    const line = lines[index];
+    if (line.trim() === "---") break;
+    if (!/^\s+-\s+/.test(line)) break;
+    const value = normalizeYamlString(line.replace(/^\s+-\s+/, ""));
+    if (value) values.push(value);
+  }
+  return { values, nextIndex: index };
+}
+
+function normalizeYamlString(value: string): string {
+  return value.trim().replace(/^['"]|['"]$/g, "").trim();
 }
 
 function resolveScanRoots(options: ScanOptions, homeDir: string): SkillRoot[] {

@@ -36,7 +36,16 @@ export function rankSkills(options: RankOptions): RankResult {
       });
       continue;
     }
-    scored.push(scoreSkill(skill, options.task, project.detectedTags, loadedConfig.config));
+    const item = scoreSkill(skill, options.task, project.detectedTags, loadedConfig.config);
+    if (isBelowRelevanceThreshold(item, loadedConfig.config)) {
+      skipped.push({
+        name: skill.name,
+        path: skill.path,
+        reason: "below relevance threshold",
+      });
+      continue;
+    }
+    scored.push(item);
   }
 
   const deduped = applyDuplicateHandling(scored);
@@ -64,6 +73,12 @@ function forcePinnedIntoTop(skills: ScoredSkill[], pinned: string[], top: number
     else selected[selected.length - 1] = skill;
   }
   return selected.sort(compareScoredSkills);
+}
+
+function isBelowRelevanceThreshold(item: ScoredSkill, config: { pin: string[]; prefer: string[] }): boolean {
+  if (item.breakdown.task_match > 0 || item.breakdown.project_match > 0) return false;
+  if (matchesConfiguredSkill(item.skill, config.pin) || matchesConfiguredSkill(item.skill, config.prefer)) return false;
+  return true;
 }
 
 function toRecommended(item: ScoredSkill) {

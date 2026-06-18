@@ -45,7 +45,10 @@ export function scoreSkill(
   const searchable = normalizeText(`${skill.name} ${skill.description} ${skill.path}`);
   const taskText = normalizeText(`${task} ${config.defaultTaskHints.join(" ")}`);
   const taskTags = inferTaskTags(taskText);
-  const curatedSkillTags = new Set([...(SKILL_TAGS[normalizedName] ?? []), ...tokenize(skill.name)]);
+  const explicitTags = normalizeSkillTags(skill.tags ?? []);
+  const explicitKeywords = normalizeSkillTags(skill.keywords ?? []);
+  const fallbackSkillTags = explicitTags.length ? [] : (SKILL_TAGS[normalizedName] ?? []);
+  const curatedSkillTags = new Set([...explicitTags, ...explicitKeywords, ...fallbackSkillTags, ...tokenize(skill.name)]);
   const searchableSkillTags = new Set([...curatedSkillTags, ...tokenize(skill.description)]);
   const reasons: string[] = [];
 
@@ -121,6 +124,17 @@ function calculateSpecificity(skill: SkillEntry, skillTags: Set<string>): number
   const genericPenalty = genericWords.some((word) => normalizedName === word || normalizedName.endsWith(`-${word}`)) ? 3 : 0;
   const broadDescriptionPenalty = skill.description.length > 800 ? 4 : skill.description.length > 400 ? 2 : 0;
   return clamp(Math.min(10, Math.max(4, skillTags.size)) - genericPenalty - broadDescriptionPenalty, 0, 10);
+}
+
+function normalizeSkillTags(values: string[]): string[] {
+  return [
+    ...new Set(
+      values.flatMap((value) => {
+        const normalized = normalizeSkillName(value);
+        return normalized ? [normalized, ...tokenize(value)] : [];
+      }),
+    ),
+  ];
 }
 
 function clamp(value: number, min: number, max: number): number {

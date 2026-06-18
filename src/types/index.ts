@@ -1,12 +1,16 @@
 export interface SkillFrontmatter {
   name?: string;
   description?: string;
+  tags?: string[];
+  keywords?: string[];
   [key: string]: unknown;
 }
 
 export interface SkillEntry {
   name: string;
   description: string;
+  tags?: string[];
+  keywords?: string[];
   path: string;
   root: string;
   source: SkillSource;

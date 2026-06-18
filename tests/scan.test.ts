@@ -13,6 +13,34 @@ describe("scan", () => {
     });
   });
 
+  it("parses inline YAML array frontmatter for tags and keywords", () => {
+    expect(
+      parseFrontmatter("---\nname: custom-ui\ntags: [frontend, ui]\nkeywords: [polish, quality]\ndescription: Custom UI\n---\nBody"),
+    ).toMatchObject({
+      name: "custom-ui",
+      tags: ["frontend", "ui"],
+      keywords: ["polish", "quality"],
+      description: "Custom UI",
+    });
+  });
+
+  it("parses block YAML array frontmatter for tags and keywords", () => {
+    expect(
+      parseFrontmatter("---\nname: custom-ui\ntags:\n  - frontend\n  - ui\nkeywords:\n  - polish\n  - quality\n---\nBody"),
+    ).toMatchObject({
+      name: "custom-ui",
+      tags: ["frontend", "ui"],
+      keywords: ["polish", "quality"],
+    });
+  });
+
+  it("returns empty arrays for malformed tags and keywords", () => {
+    expect(parseFrontmatter("---\nname: custom-ui\ntags: frontend\nkeywords: [quality\n---\nBody")).toMatchObject({
+      tags: [],
+      keywords: [],
+    });
+  });
+
   it("scans SKILL.md files and writes an index", () => {
     const temp = path.join(tmpdir(), `skill-compass-scan-${Date.now()}`);
     const root = path.join(temp, "skills");
@@ -37,6 +65,8 @@ describe("scan", () => {
     expect(result.index.skills[0]).toMatchObject({
       name: "debugging-and-error-recovery",
       description: "Debug errors and recover safely",
+      tags: [],
+      keywords: [],
       root,
       source: "configured",
     });

@@ -24,6 +24,25 @@ describe("scoring", () => {
     expect(scored.breakdown.user_preference).toBe(15);
     expect(scored.reasons.join(" ")).toContain("preferred by config");
   });
+
+  it("uses frontmatter tags and keywords for high-weight task matching", () => {
+    const skill = {
+      ...makeSkill("craftsmanship-guide", "Premium interface judgement"),
+      tags: ["design"],
+      keywords: ["quality"],
+      frontmatter: {
+        name: "craftsmanship-guide",
+        description: "Premium interface judgement",
+        tags: ["design"],
+        keywords: ["quality"],
+      },
+    };
+
+    const scored = scoreSkill(skill, "做高端设计，提升产品质量", [], baseConfig);
+
+    expect(scored.breakdown.task_match).toBeGreaterThanOrEqual(28);
+    expect(scored.reasons.join(" ")).toContain("design");
+  });
 });
 
 function makeSkill(name: string, description: string): SkillEntry {

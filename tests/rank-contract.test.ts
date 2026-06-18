@@ -69,6 +69,41 @@ describe("rank contract", () => {
     );
   });
 
+  it("skips unrelated skills below the relevance threshold", () => {
+    const { home, project } = makeWorkspace();
+    writeIndex(
+      makeIndex([
+        skill("debugging-and-error-recovery", "Debug build errors and failed tests"),
+        skill("recipe-writing", "Plan dinner menus and grocery lists"),
+      ]),
+      home,
+    );
+
+    const result = rankSkills({ task: "fix build error", projectDir: project, homeDir: home, top: 3 });
+
+    expect(result.recommended.map((item) => item.name)).toEqual(["debugging-and-error-recovery"]);
+    expect(result.skipped).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "recipe-writing", reason: "below relevance threshold" }),
+      ]),
+    );
+  });
+
+  it("keeps preferred skills even when they are below the relevance threshold", () => {
+    const { home, project } = makeWorkspace();
+    writeFileSync(path.join(project, ".skill-compass.jsonc"), JSON.stringify({ prefer: ["documentation-and-adrs"] }), "utf8");
+    writeIndex(makeIndex([skill("documentation-and-adrs", "Documentation and decision records")]), home);
+
+    const result = rankSkills({ task: "fix build error", projectDir: project, homeDir: home, top: 3 });
+
+    expect(result.recommended.map((item) => item.name)).toEqual(["documentation-and-adrs"]);
+    expect(result.skipped).not.toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "documentation-and-adrs", reason: "below relevance threshold" }),
+      ]),
+    );
+  });
+
   it("keeps rank JSON structure stable for scripts and agents", () => {
     const { home, project } = makeWorkspace();
     writeIndex(makeIndex([skill("debugging-and-error-recovery", "Debug build errors")]), home);
