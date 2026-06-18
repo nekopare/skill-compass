@@ -47,10 +47,39 @@ npx skill-compass@latest --help
 From source:
 
 ```bash
-git clone https://github.com/nekopare/skill-compass.git
+git clone https://github.com/QAQMOON/skill-compass.git
 cd skill-compass
 npm install
 npm run verify
+```
+
+## Shortest Path
+
+After the package is published, the shortest flow is:
+
+```bash
+npx skill-compass init
+npx skill-compass scan
+npx skill-compass rank --task "fix React/Vite build error" --project .
+```
+
+Example output:
+
+```text
+Recommended for: "fix React/Vite build error"
+Project: C:\Users\alice\projects\app
+Detected: node, react, typescript, vite
+Config: C:\Users\alice\.skill-compass\config.jsonc
+
+1. debugging-and-error-recovery  82
+   Why: matches task keywords: fix, build, error, debug; matches project tags: typescript; preferred by config
+   Path: C:\Users\alice\.codex\skills\debugging-and-error-recovery\SKILL.md
+2. browser-testing-with-devtools  63
+   Why: matches task keywords: browser, debug; matches project tags: react, vite
+   Path: C:\Users\alice\.codex\skills\browser-testing-with-devtools\SKILL.md
+
+Skipped:
+- old-debugging: strong duplicate: duplicate of debugging-and-error-recovery
 ```
 
 ## 30 Second Tryout
@@ -81,7 +110,7 @@ Detected: react, typescript, vite
 Initialize a global config:
 
 ```bash
-skill-compass config init --global
+skill-compass init
 ```
 
 Scan default skill roots:
@@ -109,6 +138,12 @@ Explain the decision:
 skill-compass explain --task "做高端前端设计，去 AI 味" --project .
 ```
 
+Check config and index health:
+
+```bash
+skill-compass config doctor --project .
+```
+
 Use JSON for agents and scripts:
 
 ```bash
@@ -119,12 +154,14 @@ skill-compass rank --task "review this API change" --project . --top 3 --json
 
 | Command | Purpose |
 | --- | --- |
+| `skill-compass init` | Create a global config |
 | `skill-compass scan` | Scan skill roots and write an index |
 | `skill-compass rank --task "..." --project .` | Recommend top skills for a task |
 | `skill-compass explain --task "..." --project .` | Show detailed ranking reasons |
 | `skill-compass config` | Show effective config |
 | `skill-compass config init --global` | Create global config |
 | `skill-compass config init --project .` | Create project config |
+| `skill-compass config doctor` | Check config, skill roots, plugin cache, and index health |
 
 Development commands:
 

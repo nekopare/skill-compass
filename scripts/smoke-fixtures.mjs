@@ -11,8 +11,13 @@ const fixtureProject = path.join(repoRoot, "tests", "fixtures", "projects", "rea
 const home = mkdtempSync(path.join(tmpdir(), "skill-compass-smoke-"));
 
 try {
-  run(["config", "init", "--global", "--home", home, "--json"]);
+  run(["init", "--home", home, "--json"]);
   run(["scan", "--root", fixtureSkills, "--home", home, "--json"]);
+
+  const doctor = JSON.parse(run(["config", "doctor", "--project", fixtureProject, "--home", home, "--json"]));
+  if (doctor.index.skillCount < 1) {
+    throw new Error(`Expected doctor to report indexed skills, got ${doctor.index.skillCount}`);
+  }
 
   const rank = JSON.parse(
     run([

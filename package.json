@@ -3,23 +3,24 @@
   "version": "0.2.0",
   "description": "Local, explainable skill router for Codex and agent skills.",
   "type": "module",
-  "homepage": "https://github.com/nekopare/skill-compass#readme",
+  "homepage": "https://github.com/QAQMOON/skill-compass#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nekopare/skill-compass.git"
+    "url": "git+https://github.com/QAQMOON/skill-compass.git"
   },
   "bugs": {
-    "url": "https://github.com/nekopare/skill-compass/issues"
+    "url": "https://github.com/QAQMOON/skill-compass/issues"
   },
   "bin": {
-    "skill-compass": "./dist/cli/index.js"
+    "skill-compass": "dist/cli/index.js"
   },
   "files": [
     "dist",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "SECURITY.md"
+    "SECURITY.md",
+    "examples"
   ],
   "engines": {
     "node": ">=20"

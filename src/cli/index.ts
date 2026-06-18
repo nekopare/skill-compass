@@ -2,12 +2,13 @@
 import { Command } from "commander";
 import { initConfig } from "../core/config-init.js";
 import { loadConfig } from "../core/config.js";
+import { doctorConfig } from "../core/doctor.js";
 import { explainRanking } from "../core/explain.js";
 import { writeIndex } from "../core/index-store.js";
 import { rankSkills } from "../core/rank.js";
 import { scanSkills } from "../core/scan.js";
 import { formatCliError } from "./errors.js";
-import type { RankResult, ScanResult } from "../types/index.js";
+import type { DoctorResult, RankResult, ScanResult } from "../types/index.js";
 
 const program = new Command();
 
@@ -48,6 +49,27 @@ program
         return;
       }
       printScan(result, writtenPath);
+    });
+  });
+
+program
+  .command("init")
+  .description("Create a global Skill Compass config file.")
+  .option("--home <path>", "Override home directory for global config")
+  .option("--force", "Overwrite an existing config")
+  .option("--json", "Print machine-readable JSON")
+  .action((options: { home?: string; force?: boolean; json?: boolean }) => {
+    runAction(Boolean(options.json), () => {
+      const result = initConfig({
+        scope: "global",
+        homeDir: options.home,
+        force: options.force,
+      });
+      if (options.json) {
+        printJson(result);
+        return;
+      }
+      console.log(result.message);
     });
   });
 
@@ -159,6 +181,23 @@ configCommand
     });
   });
 
+configCommand
+  .command("doctor")
+  .description("Check config, skill roots, plugin cache, and index health.")
+  .option("--project <path>", "Project path", process.cwd())
+  .option("--home <path>", "Override home directory for config and index")
+  .option("--json", "Print machine-readable JSON")
+  .action((options: { project: string; home?: string; json?: boolean }) => {
+    runAction(Boolean(options.json), () => {
+      const result = doctorConfig({ projectDir: options.project, homeDir: options.home });
+      if (options.json) {
+        printJson(result);
+        return;
+      }
+      printDoctor(result);
+    });
+  });
+
 program.parse();
 
 function runAction(jsonMode: boolean, action: () => void): void {
@@ -231,6 +270,44 @@ function printRank(result: RankResult, verbose: boolean): void {
 
 function printJson(value: unknown): void {
   console.log(JSON.stringify(value, null, 2));
+}
+
+function printDoctor(result: DoctorResult): void {
+  console.log("Skill Compass doctor");
+  console.log(`Status: ${result.status}`);
+  console.log(`Home: ${result.home}`);
+  console.log(`Project: ${result.project}`);
+  console.log("");
+
+  console.log("Config:");
+  for (const check of result.configChecks) {
+    console.log(`- ${check.status.toUpperCase()} ${check.name}: ${check.message}${check.path ? ` (${check.path})` : ""}`);
+  }
+  console.log(`Config sources: ${result.configSources.length ? result.configSources.join(", ") : "built-in defaults only"}`);
+
+  console.log("");
+  console.log("Skill roots:");
+  for (const check of result.rootChecks) {
+    console.log(`- ${check.status.toUpperCase()} ${check.path}: ${check.message}`);
+  }
+
+  console.log("");
+  console.log("Index:");
+  console.log(`- ${result.index.status.toUpperCase()} ${result.index.message}`);
+  console.log(`  Path: ${result.index.path}`);
+  console.log(`  Skills: ${result.index.skillCount}`);
+  console.log(`  Roots: ${result.index.rootCount}`);
+  if (result.index.updatedAt) console.log(`  Updated: ${result.index.updatedAt}`);
+
+  console.log("");
+  console.log("Plugin cache:");
+  console.log(`- ${result.pluginCache.status.toUpperCase()} ${result.pluginCache.message}`);
+
+  if (result.notices.length) {
+    console.log("");
+    console.log("Notices:");
+    for (const notice of result.notices) console.log(`- ${notice}`);
+  }
 }
 
 function collect(value: string, previous: string[]): string[] {

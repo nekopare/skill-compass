@@ -128,3 +128,40 @@ export interface RankOptions {
   refresh?: boolean;
   homeDir?: string;
 }
+
+export type DoctorStatus = "ok" | "warning" | "error";
+
+export interface DoctorCheck {
+  name: string;
+  status: DoctorStatus;
+  message: string;
+  path?: string;
+}
+
+export interface DoctorRootCheck extends DoctorCheck {
+  exists: boolean;
+  source?: SkillSource;
+}
+
+export interface DoctorIndexInfo {
+  path: string;
+  exists: boolean;
+  status: DoctorStatus;
+  message: string;
+  skillCount: number;
+  rootCount: number;
+  updatedAt?: string;
+  ageDays?: number;
+}
+
+export interface DoctorResult {
+  status: DoctorStatus;
+  home: string;
+  project: string;
+  configSources: string[];
+  configChecks: DoctorCheck[];
+  rootChecks: DoctorRootCheck[];
+  index: DoctorIndexInfo;
+  pluginCache: DoctorCheck;
+  notices: string[];
+}
