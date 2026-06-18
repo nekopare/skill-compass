@@ -21,11 +21,17 @@ This project follows semantic versioning where practical.
 - Switched build output to `dist/cli/index.js`.
 - Switched build pipeline to `tsc -p tsconfig.build.json`.
 - Expanded README for external users.
+- Skill scoring now uses `tags` and `keywords` from `SKILL.md` frontmatter before falling back to built-in skill tag hints.
 
 ### Security
 
 - Production dependency audit runs with `npm audit --omit=dev`.
 - Plugin cache scanning remains opt-in.
+
+### Fixed
+
+- Fixed frontmatter parsing for inline and block YAML arrays such as `tags: [frontend, ui]` and `tags:\n  - frontend`.
+- Fixed irrelevant skills appearing in recommendations by skipping non-pinned, non-preferred skills below the relevance threshold.
 
 ## [0.1.0] - 2026-06-18
 
@@ -34,4 +40,3 @@ This project follows semantic versioning where practical.
 - Initial local CLI MVP.
 - Added `scan`, `rank`, `explain`, and `config`.
 - Added deterministic scoring, project detection, config merge, and duplicate handling.
-

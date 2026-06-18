@@ -7,7 +7,7 @@ Skill Compass is intentionally small and local-first. The main design goal is no
 ## Development Setup
 
 ```bash
-git clone https://github.com/nekopare/skill-compass.git
+git clone https://github.com/QAQMOON/skill-compass.git
 cd skill-compass
 npm install
 npm run verify
@@ -69,4 +69,3 @@ Use the GitHub bug report template and include:
 - redacted output
 
 Do not paste secrets, API keys, private skill content, or private project files.
-
