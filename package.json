@@ -1,0 +1,59 @@
+{
+  "name": "skill-compass",
+  "version": "0.2.0",
+  "description": "Local, explainable skill router for Codex and agent skills.",
+  "type": "module",
+  "homepage": "https://github.com/nekopare/skill-compass#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nekopare/skill-compass.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nekopare/skill-compass/issues"
+  },
+  "bin": {
+    "skill-compass": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/clean-dist.mjs && tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli/index.ts",
+    "lint": "tsc --noEmit",
+    "prepack": "npm run build",
+    "smoke:fixtures": "node scripts/smoke-fixtures.mjs",
+    "test": "vitest run --root .",
+    "typecheck": "tsc --noEmit",
+    "audit:prod": "npm audit --omit=dev",
+    "verify": "npm run typecheck && npm run test && npm run build && npm run smoke:fixtures && npm run audit:prod"
+  },
+  "keywords": [
+    "codex",
+    "skills",
+    "cli",
+    "agent",
+    "ai-agent",
+    "skill-router",
+    "developer-tools",
+    "local-first"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsx": "^4.16.2",
+    "typescript": "^5.5.3",
+    "vitest": "^1.6.0"
+  }
+}

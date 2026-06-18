@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement to Skill Compass
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What workflow is hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should Skill Compass do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Design constraints
+      options:
+        - label: This can work without a required LLM or embeddings dependency.
+        - label: This does not require automatic edits to `AGENTS.md`.
+        - label: This keeps plugin cache scanning opt-in.
+        - label: This can preserve stable `--json` output.
+
