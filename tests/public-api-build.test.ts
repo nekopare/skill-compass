@@ -21,4 +21,20 @@ describe("public package API", () => {
     expect(readFileSync(dtsPath, "utf8")).toContain("rankSkills");
     expect(readFileSync(dtsPath, "utf8")).toContain("scanSkills");
   });
+
+  it("reports the package version from the built CLI", () => {
+    execFileSync(process.execPath, ["scripts/clean-dist.mjs"], { cwd: root, stdio: "pipe" });
+    execFileSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", "tsconfig.build.json"], {
+      cwd: root,
+      stdio: "pipe",
+    });
+
+    const packageJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as { version: string };
+    const cliVersion = execFileSync(process.execPath, ["dist/cli/index.js", "--version"], {
+      cwd: root,
+      encoding: "utf8",
+    }).trim();
+
+    expect(cliVersion).toBe(packageJson.version);
+  });
 });

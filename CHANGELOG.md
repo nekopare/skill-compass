@@ -13,6 +13,10 @@ This project follows semantic versioning where practical.
 - Added a public Node.js library entrypoint for core Skill Compass APIs.
 - Added lightweight eval fixture documentation for recommendation quality checks.
 
+### Fixed
+
+- Fixed CLI `--version` reporting by reading the package version instead of using a hard-coded value.
+
 ## [0.2.2] - 2026-06-21
 
 ### Changed

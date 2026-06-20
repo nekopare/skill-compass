@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 import { Command } from "commander";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 import { initConfig } from "../core/config-init.js";
 import { loadConfig } from "../core/config.js";
 import { doctorConfig } from "../core/doctor.js";
@@ -15,7 +18,7 @@ const program = new Command();
 program
   .name("skill-compass")
   .description("Local, explainable skill router for Codex and agent skills.")
-  .version("0.2.1");
+  .version(readPackageVersion());
 
 program
   .command("scan")
@@ -270,6 +273,17 @@ function printRank(result: RankResult, verbose: boolean): void {
 
 function printJson(value: unknown): void {
   console.log(JSON.stringify(value, null, 2));
+}
+
+function readPackageVersion(): string {
+  try {
+    const cliDir = dirname(fileURLToPath(import.meta.url));
+    const packagePath = resolve(cliDir, "../../package.json");
+    const packageJson = JSON.parse(readFileSync(packagePath, "utf8")) as { version?: string };
+    return packageJson.version ?? "0.0.0";
+  } catch {
+    return "0.0.0";
+  }
 }
 
 function printDoctor(result: DoctorResult): void {
