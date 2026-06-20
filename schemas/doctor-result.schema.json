@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/QAQMOON/skill-compass/main/schemas/doctor-result.schema.json",
+  "title": "Skill Compass Doctor Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "home",
+    "project",
+    "configSources",
+    "configChecks",
+    "rootChecks",
+    "index",
+    "pluginCache",
+    "notices"
+  ],
+  "properties": {
+    "status": { "$ref": "#/$defs/status" },
+    "home": { "type": "string" },
+    "project": { "type": "string" },
+    "configSources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "configChecks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/check" }
+    },
+    "rootChecks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rootCheck" }
+    },
+    "index": { "$ref": "#/$defs/indexInfo" },
+    "pluginCache": { "$ref": "#/$defs/check" },
+    "notices": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "warning", "error"]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "message"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "message": { "type": "string" },
+        "path": { "type": "string" }
+      }
+    },
+    "rootCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "message", "exists"],
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "message": { "type": "string" },
+        "path": { "type": "string" },
+        "exists": { "type": "boolean" },
+        "source": {
+          "type": "string",
+          "enum": ["codex", "agents", "plugin-cache", "configured", "unknown"]
+        }
+      }
+    },
+    "indexInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "exists", "status", "message", "skillCount", "rootCount"],
+      "properties": {
+        "path": { "type": "string" },
+        "exists": { "type": "boolean" },
+        "status": { "$ref": "#/$defs/status" },
+        "message": { "type": "string" },
+        "skillCount": { "type": "number" },
+        "rootCount": { "type": "number" },
+        "updatedAt": { "type": "string" },
+        "ageDays": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/QAQMOON/skill-compass/main/schemas/rank-result.schema.json",
+  "title": "Skill Compass Rank Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task",
+    "project",
+    "detectedTags",
+    "configSources",
+    "notices",
+    "warnings",
+    "recommended",
+    "skipped"
+  ],
+  "properties": {
+    "task": { "type": "string" },
+    "project": { "type": "string" },
+    "detectedTags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "configSources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notices": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rankWarning" }
+    },
+    "recommended": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/recommendedSkill" }
+    },
+    "skipped": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/skippedSkill" }
+    }
+  },
+  "$defs": {
+    "scoreBreakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_match",
+        "project_match",
+        "user_preference",
+        "specificity",
+        "duplicate_penalty",
+        "recency_adjustment"
+      ],
+      "properties": {
+        "task_match": { "type": "number" },
+        "project_match": { "type": "number" },
+        "user_preference": { "type": "number" },
+        "specificity": { "type": "number" },
+        "duplicate_penalty": { "type": "number" },
+        "recency_adjustment": { "type": "number" }
+      }
+    },
+    "recommendedSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "path", "score", "breakdown", "reasons"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "path": { "type": "string" },
+        "score": { "type": "number" },
+        "breakdown": { "$ref": "#/$defs/scoreBreakdown" },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "skippedSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "reason"],
+      "properties": {
+        "name": { "type": "string" },
+        "path": { "type": "string" },
+        "reason": { "type": "string" },
+        "duplicateOf": { "type": "string" },
+        "duplicateRule": { "type": "string" }
+      }
+    },
+    "rankWarning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "reason"],
+      "properties": {
+        "type": { "type": "string" },
+        "skills": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "reason": { "type": "string" }
+      }
+    }
+  }
+}

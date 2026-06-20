@@ -9,6 +9,7 @@ This project follows semantic versioning where practical.
 ### Added
 
 - Added a companion skill example for agent runtimes that call Skill Compass before loading local skills.
+- Added JSON Schemas for rank results, config files, and config doctor results.
 
 ## [0.2.2] - 2026-06-21
 

@@ -295,6 +295,16 @@ JSON error output:
 }
 ```
 
+Published JSON Schemas are available for scripts and agent integrations:
+
+```text
+schemas/rank-result.schema.json
+schemas/config.schema.json
+schemas/doctor-result.schema.json
+```
+
+Use `rank-result.schema.json` for `skill-compass rank --json` and `skill-compass explain --json`. Use `config.schema.json` for global and project config files. Use `doctor-result.schema.json` for `skill-compass config doctor --json`.
+
 ## Scoring
 
 ```text
@@ -365,6 +375,7 @@ tests/fixtures/       Portable fixture skills and projects
 examples/             Usage examples
 examples/companion-skill/
                       Agent companion skill example
+schemas/              JSON Schemas for machine-readable output and config
 docs/                 Spec, plan, and release notes
 .github/workflows/    CI workflow
 ```

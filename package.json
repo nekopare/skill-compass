@@ -23,7 +23,8 @@
     "LICENSE",
     "SECURITY.md",
     "examples",
-    "docs"
+    "docs",
+    "schemas"
   ],
   "engines": {
     "node": ">=20"

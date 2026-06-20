@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/QAQMOON/skill-compass/main/schemas/config.schema.json",
+  "title": "Skill Compass Config",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "skillRoots": { "$ref": "#/$defs/stringArray" },
+    "optionalSkillRoots": { "$ref": "#/$defs/stringArray" },
+    "pin": { "$ref": "#/$defs/stringArray" },
+    "prefer": { "$ref": "#/$defs/stringArray" },
+    "ban": { "$ref": "#/$defs/stringArray" },
+    "tags": { "$ref": "#/$defs/stringArray" },
+    "defaultTaskHints": { "$ref": "#/$defs/stringArray" },
+    "global": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skillRoots": { "$ref": "#/$defs/stringArray" },
+        "optionalSkillRoots": { "$ref": "#/$defs/stringArray" },
+        "pin": { "$ref": "#/$defs/stringArray" },
+        "prefer": { "$ref": "#/$defs/stringArray" },
+        "ban": { "$ref": "#/$defs/stringArray" },
+        "tags": { "$ref": "#/$defs/stringArray" },
+        "defaultTaskHints": { "$ref": "#/$defs/stringArray" }
+      }
+    }
+  },
+  "$defs": {
+    "stringArray": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
