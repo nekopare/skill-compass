@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning where practical.
 
+## [Unreleased]
+
+### Added
+
+- Added a companion skill example for agent runtimes that call Skill Compass before loading local skills.
+
 ## [0.2.2] - 2026-06-21
 
 ### Changed

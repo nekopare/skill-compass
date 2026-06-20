@@ -154,6 +154,24 @@ Use JSON for agents and scripts:
 skill-compass rank --task "review this API change" --project . --top 3 --json
 ```
 
+## Companion Skill
+
+Skill Compass includes a companion skill example for Codex, Claude, Gemini, or other agent runtimes:
+
+```text
+examples/companion-skill/SKILL.md
+```
+
+The companion skill tells an agent when to call Skill Compass and how to use the JSON result without loading every installed skill into context.
+
+Recommended agent command:
+
+```bash
+skill-compass rank --task "<user task>" --project . --json
+```
+
+Agents should read `recommended` first, respect `skipped` and `warnings`, and load only the 1-3 skill files that are actually relevant. The companion skill also states that agents should not automatically edit `AGENTS.md` or scan plugin cache unless the user explicitly configured it.
+
 ## Commands
 
 | Command | Purpose |
@@ -345,6 +363,8 @@ src/core/             Scan, config, rank, scoring, duplicate handling
 src/types/            Public data types
 tests/fixtures/       Portable fixture skills and projects
 examples/             Usage examples
+examples/companion-skill/
+                      Agent companion skill example
 docs/                 Spec, plan, and release notes
 .github/workflows/    CI workflow
 ```
