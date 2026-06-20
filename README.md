@@ -172,6 +172,26 @@ skill-compass rank --task "<user task>" --project . --json
 
 Agents should read `recommended` first, respect `skipped` and `warnings`, and load only the 1-3 skill files that are actually relevant. The companion skill also states that agents should not automatically edit `AGENTS.md` or scan plugin cache unless the user explicitly configured it.
 
+## Library API
+
+Skill Compass can also be used as a Node.js library:
+
+```ts
+import { rankSkills, scanSkills } from "skill-compass";
+
+const scan = scanSkills({ roots: ["./tests/fixtures/skills"] });
+
+const result = rankSkills({
+  task: "fix React/Vite build error",
+  projectDir: ".",
+  top: 3
+});
+
+console.log(result.recommended.map((skill) => skill.name));
+```
+
+The public package entrypoint exports `rankSkills`, `scanSkills`, `explainRanking`, `doctorConfig`, `loadConfig`, `initConfig`, and the main TypeScript result/config types.
+
 ## Commands
 
 | Command | Purpose |

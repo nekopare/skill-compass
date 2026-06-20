@@ -3,6 +3,8 @@
   "version": "0.2.2",
   "description": "Local, explainable skill router for Codex and agent skills.",
   "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "homepage": "https://github.com/QAQMOON/skill-compass#readme",
   "repository": {
     "type": "git",
@@ -13,6 +15,14 @@
   },
   "bin": {
     "skill-compass": "dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schemas/*": "./schemas/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
