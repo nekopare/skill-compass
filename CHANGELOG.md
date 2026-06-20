@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This project follows semantic versioning where practical.
 
+## [0.2.2] - 2026-06-21
+
+### Changed
+
+- Included README-linked community documents in the npm package files list.
+- Replaced hard-coded old release version examples in the release guide with version placeholders.
+
 ## [0.2.1] - 2026-06-19
 
 ### Changed

@@ -56,8 +56,13 @@ Inspect the tarball content in the `npm pack` output. It should include:
 
 - `dist/`
 - `README.md`
+- `CHANGELOG.md`
+- `CONTRIBUTING.md`
+- `CODE_OF_CONDUCT.md`
 - `LICENSE`
 - `SECURITY.md`
+- `docs/`
+- `examples/`
 - `package.json`
 
 Publish:
@@ -75,9 +80,9 @@ npm publish --access public
 ## Tag And GitHub Release
 
 ```bash
-git add package.json package-lock.json CHANGELOG.md
-git commit -m "chore: release v0.2.0"
-git tag v0.2.0
+git add package.json package-lock.json CHANGELOG.md docs/release.md
+git commit -m "chore: release vX.Y.Z"
+git tag vX.Y.Z
 git push origin main --tags
 ```
 
@@ -93,4 +98,3 @@ npx skill-compass@latest --help
 ```
 
 If the package name changed, replace `skill-compass` with the published package name.
-
