@@ -325,6 +325,16 @@ schemas/doctor-result.schema.json
 
 Use `rank-result.schema.json` for `skill-compass rank --json` and `skill-compass explain --json`. Use `config.schema.json` for global and project config files. Use `doctor-result.schema.json` for `skill-compass config doctor --json`.
 
+## Evaluation
+
+Use fixed eval fixtures when changing ranking behavior:
+
+```text
+examples/eval-fixtures/tasks.json
+```
+
+The fixture format records task text, project path, top-N count, expected skills, and skills that must not be recommended. See [docs/eval.md](docs/eval.md) for the manual eval loop and fixture guidelines.
+
 ## Scoring
 
 ```text
@@ -395,6 +405,8 @@ tests/fixtures/       Portable fixture skills and projects
 examples/             Usage examples
 examples/companion-skill/
                       Agent companion skill example
+examples/eval-fixtures/
+                      Lightweight recommendation eval fixtures
 schemas/              JSON Schemas for machine-readable output and config
 docs/                 Spec, plan, and release notes
 .github/workflows/    CI workflow

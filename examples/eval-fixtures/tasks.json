@@ -1,0 +1,37 @@
+[
+  {
+    "name": "react-vite-build",
+    "task": "fix React/Vite build error",
+    "project": "tests/fixtures/projects/react-vite",
+    "top": 3,
+    "expectedAny": [
+      "debugging-and-error-recovery",
+      "browser-testing-with-devtools"
+    ],
+    "mustNotInclude": [
+      "outdated-react-skill"
+    ]
+  },
+  {
+    "name": "high-end-ui",
+    "task": "create polished high-quality frontend UI without generic AI style",
+    "project": "tests/fixtures/projects/react-vite",
+    "top": 3,
+    "expectedAny": [
+      "frontend-ui-engineering",
+      "design-taste-frontend"
+    ],
+    "mustNotInclude": []
+  },
+  {
+    "name": "browser-runtime-check",
+    "task": "verify the browser UI after a frontend change",
+    "project": "tests/fixtures/projects/react-vite",
+    "top": 3,
+    "expectedAny": [
+      "browser-testing-with-devtools",
+      "debugging-and-error-recovery"
+    ],
+    "mustNotInclude": []
+  }
+]
